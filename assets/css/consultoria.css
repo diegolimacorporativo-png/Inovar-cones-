@@ -1,5 +1,5 @@
 .cons{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
-.cons img{width:100%;border-radius:20px;display:block;aspect-ratio:16/10;object-fit:cover}
+.cons img{width:100%;height:auto;max-height:520px;border-radius:20px;display:block;aspect-ratio:16/10;object-fit:cover}
 .cons h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:18px}
 .cons p{color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}

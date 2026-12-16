@@ -16,7 +16,7 @@ const svc=[
  ['chart','Consultoria em<br>comércio exterior','Benefícios fiscais, redução de custos e otimização dos seus processos de importação e exportação.']
 ];
 const cEl=document.getElementById('cards');if(!cEl.children.length)cEl.innerHTML=svc.map(s=>`<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true">${I[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-const track=document.getElementById('track'),scene=track.querySelector('.scene'),v=document.getElementById('kv'),giant=document.getElementById('giant'),strip=document.getElementById('strip'),band=document.getElementById('band'),speed=document.getElementById('speed'),cards=[...document.querySelectorAll('.card')];
+const track=document.getElementById('track'),scene=track.querySelector('.scene'),v=document.getElementById('kv'),giant=document.getElementById('giant'),strip=document.getElementById('strip'),band=document.getElementById('band'),speed=document.getElementById('speed'),cards=[...document.querySelectorAll('.card')],brand=document.getElementById('brand');
 const kvSrc=innerWidth>900?'assets/video/kv-1080.mp4':'assets/video/kv-720.mp4';v.src=kvSrc;
 fetch(kvSrc).then(r=>r.blob()).then(b=>{const t=v.currentTime;v.src=URL.createObjectURL(b);v.currentTime=t}).catch(()=>{});
 const A=2.4;let vw,vh,B=1,edge=0,cur=0,dur=4.04,lastY=scrollY,lastT=performance.now(),spd=0;
@@ -30,6 +30,8 @@ function layout(){
  scene.style.setProperty('--split',(t+h-2)+'px');
  giant.style.top=(edge-giant.offsetHeight*.98)+'px';
  band.style.top=edge+'px';
+ /* contêiner no último quadro: x 16,6%–56%, y 26,9%–39,4% do vídeo */
+ Object.assign(brand.style,{left:(l+.170*w)+'px',top:(t+.279*h)+'px',width:(.385*w)+'px',height:(.108*h)+'px'});
  B=(strip.scrollWidth+.45*vw)/vw*1.1;
  track.style.height=((1+A+B)*vh)+'px';
 }
@@ -49,9 +51,12 @@ function frame(now){
  for(const c of cards){const L=c.getBoundingClientRect().left;c.style.setProperty('--s',clamp((.98-L/vw)/.3,-.4,1.6)*100+'%')}
  const dt=Math.max(16,now-lastT),dy=Math.abs(scrollY-lastY);spd+=(Math.min(99,dy/dt*1000/32)-spd)*.08;lastY=scrollY;lastT=now;
  speed.textContent=String(Math.round(spd)).padStart(2,'0')+' KM/H';
- document.getElementById('waf').classList.toggle('on',scrollY>vh*.6);
+ waf.classList.toggle('on',scrollY>vh*.6);
  requestAnimationFrame(frame);
 }
+const waf=document.getElementById('waf'),WN=(window.INOVAR||{}).whats;
+if(WN){waf.href='https://wa.me/'+WN+'?text='+encodeURIComponent('Olá, Inovar Comex! Vim pelo site e gostaria de falar sobre uma operação.');waf.target='_blank';waf.rel='noopener';
+ const c=document.getElementById('wa-contato');if(c){c.hidden=false;c.querySelector('a').href=waf.href;c.querySelector('a').textContent='+'+WN.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/,'$1 ($2) $3-$4')}}
 addEventListener('resize',layout);
 document.fonts?.ready.then(layout);layout();requestAnimationFrame(frame);
 }

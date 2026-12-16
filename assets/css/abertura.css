@@ -38,3 +38,9 @@
  .lead .ps{width:calc(300*var(--u));font-size:13px}
  .card{width:calc(250*var(--u))}.card h3{font-size:calc(26*var(--u))}.card p{font-size:13px}
 }
+
+/* marca pintada no contêiner quando o caminhão para */
+.brand{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;mix-blend-mode:multiply;opacity:var(--ph,0);transition:opacity .6s;pointer-events:none;color:#C8161D;container-type:size}
+.brand svg{width:34cqw;height:auto;margin-bottom:-2cqh}
+.brand b{font:italic 800 25cqh/1 Archivo,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.brand span{font:600 8cqh/1.2 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3a3a3a;margin-top:4cqh;white-space:nowrap}
