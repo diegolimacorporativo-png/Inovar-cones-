@@ -1,0 +1,11 @@
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-weight:600;font-size:18px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 30px Anton;color:var(--red);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;color:var(--mute);max-width:720px}
+.fx{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.fx a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:16px 22px;text-decoration:none;min-width:200px}
+.fx a b{font:400 22px Anton;text-transform:uppercase}.fx a span{color:var(--mute);font-size:14px}
+.fx a:hover{border-color:var(--red)}
