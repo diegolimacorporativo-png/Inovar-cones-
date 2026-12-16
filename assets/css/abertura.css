@@ -44,3 +44,6 @@
 .brand svg{width:34cqw;height:auto;margin-bottom:-2cqh}
 .brand b{font:italic 800 25cqh/1 Archivo,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .brand span{font:600 8cqh/1.2 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3a3a3a;margin-top:4cqh;white-space:nowrap}
+
+.strip,.giant{transition:opacity .35s}
+.nv .scene video{visibility:hidden}.nv .brand{display:none}

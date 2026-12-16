@@ -2,8 +2,8 @@
 {
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(x,a,b)=>clamp((x-a)/(b-a));
 const fm=document.getElementById('film'),fv=document.getElementById('fv'),fb=[...fm.querySelectorAll('.fbar b')],fk=[...fm.querySelectorAll('.ffr>*')];
-const fsrc=innerWidth>900?'assets/video/filme-1280.mp4':'assets/video/filme-854.mp4';fv.src=fsrc;
-fetch(fsrc).then(r=>r.blob()).then(b=>{fv.src=URL.createObjectURL(b)}).catch(()=>{});
+const fsrc=innerWidth>900?'assets/video/filme-1280.mp4':'assets/video/filme-854.mp4';fv.muted=true;fv.playsInline=true;fv.setAttribute('playsinline','');fv.src=fsrc;
+fetch(fsrc).then(r=>r.blob()).then(b=>{fv.src=URL.createObjectURL(b);fv.load()}).catch(()=>{});
 let fseek=false;fv.addEventListener('seeked',()=>{fseek=false});
 const fprime=()=>{const p=fv.play();if(p&&p.then)p.then(()=>fv.pause()).catch(()=>{})};
 fv.addEventListener('loadeddata',fprime);addEventListener('touchstart',fprime,{passive:true,once:true});

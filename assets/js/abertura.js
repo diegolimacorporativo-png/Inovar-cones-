@@ -18,7 +18,14 @@ const svc=[
 const cEl=document.getElementById('cards');if(!cEl.children.length)cEl.innerHTML=svc.map(s=>`<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true">${I[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 const track=document.getElementById('track'),scene=track.querySelector('.scene'),v=document.getElementById('kv'),giant=document.getElementById('giant'),strip=document.getElementById('strip'),band=document.getElementById('band'),speed=document.getElementById('speed'),cards=[...document.querySelectorAll('.card')],brand=document.getElementById('brand');
 const kvSrc=innerWidth>900?'assets/video/kv-1080.mp4':'assets/video/kv-720.mp4';v.src=kvSrc;
-fetch(kvSrc).then(r=>r.blob()).then(b=>{const t=v.currentTime;v.src=URL.createObjectURL(b);v.currentTime=t}).catch(()=>{});
+v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+fetch(kvSrc).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);v.load()}).catch(()=>{});
+/* iPhone: o vídeo só aceita avançar depois de tocar uma vez (mudo) */
+const kick=()=>{const p=v.play();if(p&&p.then)p.then(()=>v.pause()).catch(()=>{})};
+v.addEventListener('loadeddata',kick);
+/* se o vídeo não carregar (economia de dados), o fundo preto aparece e o texto continua legível */
+let nv=false;const noVideo=()=>{if(v.readyState<2){nv=true;track.classList.add('nv');layout()}};
+v.addEventListener('error',noVideo);setTimeout(noVideo,6000);
 const A=2.4;let vw,vh,B=1,edge=0,cur=0,dur=4.04,lastY=scrollY,lastT=performance.now(),spd=0;
 function layout(){
  vw=innerWidth;vh=scene.clientHeight;
@@ -27,7 +34,7 @@ function layout(){
  else{w=vw*1.55;h=w*1080/1920;l=vw/2-.4*w;t=.36*vh-.448*h}
  Object.assign(v.style,{width:w+'px',height:h+'px',left:l+'px',top:t+'px'});
  edge=t+.448*h;
- scene.style.setProperty('--split',(t+h-2)+'px');
+ scene.style.setProperty('--split',(nv?edge:t+h-2)+'px');
  giant.style.top=(edge-giant.offsetHeight*.98)+'px';
  band.style.top=edge+'px';
  /* contêiner no último quadro: x 16,6%–56%, y 26,9%–39,4% do vídeo */
@@ -37,14 +44,16 @@ function layout(){
 }
 v.addEventListener('loadedmetadata',()=>{dur=v.duration||dur});
 v.addEventListener('seeked',()=>{});
-const prime=()=>{v.play().then(()=>v.pause()).catch(()=>{});removeEventListener('touchstart',prime)};
+const prime=()=>{kick();removeEventListener('touchstart',prime)};
 addEventListener('touchstart',prime,{passive:true});
 function frame(now){
  const y=scrollY-track.offsetTop;
  const q=clamp(y/(A*vh));const target=q*(dur-1/48);
  cur+=(target-cur)*.2;
  if(v.readyState>=1&&!v.seeking&&Math.abs(cur-v.currentTime)>1/60){try{v.currentTime=cur}catch(e){}}
- track.style.setProperty('--ph',q>=.94?1:0);
+ /* os textos só entram quando o caminhão já parou no vídeo: nunca texto branco sobre fundo branco */
+ const ok=nv||(v.readyState>=2&&v.currentTime>=dur*.9);const ph=q>=.94&&ok?1:0;
+ track.style.setProperty('--ph',ph);strip.style.opacity=ph;giant.style.opacity=ph;
  const r=clamp((y-A*vh)/(B*vh));
  strip.style.transform=`translateX(${vw-r*(strip.scrollWidth+.45*vw)}px)`;
  giant.style.transform=`translateX(${vw-r*(giant.scrollWidth+vw)}px)`;
